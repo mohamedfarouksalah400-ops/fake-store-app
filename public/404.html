@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fake Store - Technical Assessment</title>
+    <script>
+      // GitHub Pages 404 handler for client-side routing
+      // Single Page Apps for GitHub Pages
+      // https://github.com/rafgraph/spa-github-pages
+      (function() {
+        // Determine how many path segments to keep based on repository name
+        var pathSegmentsToKeep = 1; // For project repos like username/repo-name
+        var path = window.location.pathname;
+        var segments = path.split('/').filter(function(segment) {
+          return segment !== '';
+        });
+        
+        // If we're at the root or only have one segment, keep 0
+        if (segments.length <= 1) {
+          pathSegmentsToKeep = 0;
+        }
+        
+        var l = window.location;
+        var redirect = l.protocol + '//' + l.hostname + (l.port ? ':' + l.port : '') +
+          l.pathname.split('/').slice(0, 1 + pathSegmentsToKeep).join('/') + '/?/' +
+          l.pathname.slice(1).split('/').slice(pathSegmentsToKeep).join('/').replace(/&/g, '~and~') +
+          (l.search ? '&' + l.search.slice(1).replace(/&/g, '~and~') : '') +
+          l.hash;
+        
+        // Redirect to index.html with the path as a query parameter
+        window.location.replace(redirect);
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <!-- This will be replaced by the built index.html during deployment -->
+  </body>
+</html>
+
